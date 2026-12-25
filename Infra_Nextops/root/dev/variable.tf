@@ -1,0 +1,9 @@
+variable "rg_details" {}
+variable "vnet_details" {}
+variable "sub_details" {}
+variable "public_ip_details" {}
+variable "nsg_details" {}
+variable "nsg_rule_details" {}
+variable "nsg_association_details" {}
+variable "nic_details" {}
+variable "vm_details" {}
