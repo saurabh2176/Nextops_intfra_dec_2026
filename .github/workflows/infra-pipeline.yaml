@@ -93,4 +93,11 @@ jobs:
       # 10. Terraform Plan
       - name: Terraform Plan
         shell: powershell
-        run: terraform plan
+        run: terraform plan -no-color -input=false -out=tfplan
+      
+      # 11. Upload Terraform Plan Artifact
+      - name: Upload Terraform Plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: terraform-plan
+          path: Infra_Nextops/root-module/prod/tfplan
