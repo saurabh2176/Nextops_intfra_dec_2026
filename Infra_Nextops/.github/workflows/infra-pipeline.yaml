@@ -1,3 +1,41 @@
 name: infra-pipeline
 
 on:
+    push:
+        branches:
+            - main
+            - feature/*
+
+# Workflow-level permissions
+
+permissions:
+    contents: read
+    id-token: write
+
+
+# ==========================================
+# JOB 1: SECURITY SCAN
+# ==========================================
+
+jobs:
+    my_scan_job1:
+        name: Security Scan
+        runs-on: self-hosted
+        steps:
+# 1. Checkout code
+            - name: Checkout code
+              uses: actions/checkout@v3
+              with:
+                  fetch-depth: 0
+
+# 2. Configure Security Tools PATH
+            - name: Configure Security Tools PATH
+              run: C:\Program Files\Terraform
+
+# 3. Verify Installed Tools
+            - name: Verify Installed Tools
+              run: tfsec.exe --version
+
+# 4. Run TFSecurity Scan
+            - name: Run security scan
+              run: tfsec.exe . --soft-fail
