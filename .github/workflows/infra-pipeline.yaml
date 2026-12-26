@@ -60,7 +60,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: infra_nextop\root-module\prod
+        working-directory: infra_Nextop\root\dev
 
     steps:
       # 5. Checkout Repository
