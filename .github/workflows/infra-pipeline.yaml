@@ -41,3 +41,47 @@ jobs:
 # 4. Run TFSecurity Scan
             - name: Run security scan
               run: tfsec.exe . --soft-fail
+
+# ==========================================
+# JOB 2: TERRAFORM INIT + VALIDATE + PLAN
+# ==========================================   
+ my_scan_job2:
+  name: Terraform Init Validation Plan
+  runs-on: self-hosted
+  needs: my_scan_job1
+
+  permissions:
+    contents: read
+    id-token: write
+
+  defaults:
+    run:
+      working-directory: root-module/prod
+  steps:
+# 5. Checkout Repository
+    - name: Checkout Repository
+      uses: actions/checkout@v6
+# 6. Azure OIDC Login
+    - name: Azure Login
+      uses: azure/login@v2
+      with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+# 7. Terraform Setup
+    - name: Terraform Version
+      run: terraform --version
+# 8. Terraform Init
+    - name: Terraform Init
+      run: terraform init
+# 9. Terraform Validate
+    - name: Terraform Validate
+      run: terraform validate
+# 10. Terraform Plan
+    - name: Terraform Plan
+      run: terraform plan
+
+
+
+
