@@ -1,87 +1,96 @@
+
 name: infra-pipeline
 
 on:
-    push:
-        branches:
-            - main
-            - feature/*
+  push:
+    branches:
+      - main
+      - feature/*
 
 # Workflow-level permissions
-
 permissions:
-    contents: read
-    id-token: write
-
+  contents: read
+  id-token: write
 
 # ==========================================
 # JOB 1: SECURITY SCAN
 # ==========================================
 
 jobs:
-    my_scan_job1:
-        name: Security Scan
-        runs-on: self-hosted
-        steps:
-# 1. Checkout code
-            - name: Checkout code
-              uses: actions/checkout@v3
-              with:
-                  fetch-depth: 0
+  my_scan_job1:
+    name: Security Scan
+    runs-on: self-hosted
 
-# 2. Configure Security Tools PATH
-            - name: Configure Security Tools PATH
-              run: |
-                    $env:PATH += ";C:\Program Files\Terraform"
-                    terraform --version
+    steps:
+      # 1. Checkout code
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
 
-# 3. Verify Installed Tools
-            - name: Verify Installed Tools
-              run: tfsec.exe --version
+      # 2. Configure Security Tools PATH
+      - name: Configure Security Tools PATH
+        shell: powershell
+        run: |
+          $env:PATH += ";C:\Program Files\Terraform"
+          terraform --version
 
-# 4. Run TFSecurity Scan
-            - name: Run security scan
-              run: tfsec.exe . --soft-fail
+      # 3. Verify Installed Tools
+      - name: Verify Installed Tools
+        shell: powershell
+        run: tfsec.exe --version
+
+      # 4. Run TF Security Scan
+      - name: Run security scan
+        shell: powershell
+        run: tfsec.exe . --soft-fail
 
 # ==========================================
 # JOB 2: TERRAFORM INIT + VALIDATE + PLAN
-# ==========================================   
- my_scan_job2:
-  name: Terraform Init Validation Plan
-  runs-on: self-hosted
-  needs: my_scan_job1
+# ==========================================
 
-  permissions:
-    contents: read
-    id-token: write
+  my_scan_job2:
+    name: Terraform Init Validation Plan
+    runs-on: self-hosted
+    needs: my_scan_job1
 
-  defaults:
-    run:
-      working-directory: root-module/prod
-  steps:
-# 5. Checkout Repository
-    - name: Checkout Repository
-      uses: actions/checkout@v6
-# 6. Azure OIDC Login
-    - name: Azure Login
-      uses: azure/login@v2
-      with:
+    permissions:
+      contents: read
+      id-token: write
+
+    defaults:
+      run:
+        working-directory: root-module/prod
+
+    steps:
+      # 5. Checkout Repository
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      # 6. Azure OIDC Login
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-# 7. Terraform Setup
-    - name: Terraform Version
-      run: terraform --version
-# 8. Terraform Init
-    - name: Terraform Init
-      run: terraform init
-# 9. Terraform Validate
-    - name: Terraform Validate
-      run: terraform validate
-# 10. Terraform Plan
-    - name: Terraform Plan
-      run: terraform plan
+      # 7. Terraform Version
+      - name: Terraform Version
+        shell: powershell
+        run: terraform --version
 
+      # 8. Terraform Init
+      - name: Terraform Init
+        shell: powershell
+        run: terraform init
 
+      # 9. Terraform Validate
+      - name: Terraform Validate
+        shell: powershell
+        run: terraform validate
 
-
+      # 10. Terraform Plan
+      - name: Terraform Plan
+        shell: powershell
+        run: terraform plan
