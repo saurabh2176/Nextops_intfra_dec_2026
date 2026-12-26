@@ -98,5 +98,5 @@ jobs:
         with:
           name: terraform-plan
           path: |
-            Infra_Nextops/root-module/prod/tfplan
-            Infra_Nextops/root-module/prod/tfplan.txt
+            Infra_Nextops/root/dev/tfplan
+            Infra_Nextops/root/dev/tfplan.txt
