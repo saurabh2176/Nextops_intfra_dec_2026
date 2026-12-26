@@ -97,4 +97,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: terraform-plan
-          path: Infra_Nextops/root-module/prod/tfplan
+          path: |
+            Infra_Nextops/root-module/prod/tfplan
+            Infra_Nextops/root-module/prod/tfplan.txt
