@@ -30,19 +30,16 @@ jobs:
 
       # 2. Configure Security Tools PATH
       - name: Configure Security Tools PATH
-        shell: powershell
         run: |
           $env:PATH += ";C:\Program Files\Terraform"
           terraform --version
 
       # 3. Verify Installed Tools
       - name: Verify Installed Tools
-        shell: powershell
         run: tfsec.exe --version
 
       # 4. Run TF Security Scan
       - name: Run security scan
-        shell: powershell
         run: tfsec.exe . --soft-fail
 
 # ==========================================
@@ -77,25 +74,25 @@ jobs:
 
       # 7. Terraform Version
       - name: Terraform Version
-        shell: powershell
         run: terraform --version
 
       # 8. Terraform Init
       - name: Terraform Init
-        shell: powershell
         run: terraform init
 
       # 9. Terraform Validate
       - name: Terraform Validate
-        shell: powershell
         run: terraform validate
 
       # 10. Terraform Plan
       - name: Terraform Plan
-        shell: powershell
         run: terraform plan -no-color -input=false -out=tfplan
-      
-      # 11. Upload Terraform Plan Artifact
+
+      # 11. Terraform human-readable plan output
+      - name: Convert Plan to TXT
+        run: terraform show -no-color tfplan | Out-File tfplan.txt -Encoding utf8
+
+      # 12. Upload Terraform Plan Artifact
       - name: Upload Terraform Plan
         uses: actions/upload-artifact@v4
         with:
