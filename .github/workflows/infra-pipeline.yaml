@@ -46,7 +46,7 @@ jobs:
 # JOB 2: TERRAFORM INIT + VALIDATE + PLAN
 # ==========================================
 
-  my_scan_job2:
+  my_INIT_job2:
     name: Terraform Init Validation Plan
     runs-on: self-hosted
     needs: my_scan_job1
@@ -100,3 +100,22 @@ jobs:
           path: |
             Infra_Nextops/root/dev/tfplan
             Infra_Nextops/root/dev/tfplan.txt
+
+  my_scan_job3:
+    name: Manual Approval
+    runs-on: self-hosted
+    needs: my_INIT_job2
+
+    permissions:
+      contents: read
+      id-token: write
+
+    defaults:
+      run:
+        working-directory: infra_Nextops/root/dev
+
+    steps:
+      - name: Approval Completed
+        run: |
+          Write-Host "Manual approval completed successfully"
+          Write-Host "Terraform Apply can now start"
