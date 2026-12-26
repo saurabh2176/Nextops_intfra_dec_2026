@@ -30,7 +30,7 @@ jobs:
 
 # 2. Configure Security Tools PATH
             - name: Configure Security Tools PATH
-              run: C:\Program Files\Terraform
+              run: "C:\Program Files\Terraform"
 
 # 3. Verify Installed Tools
             - name: Verify Installed Tools
